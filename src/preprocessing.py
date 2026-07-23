@@ -12,6 +12,17 @@ EMOTION_LABELS = ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surpri
 # Rasm o'lchami (FER2013 standarti)
 IMG_SIZE = 48
 
+# Yuklangan cascade'larni keshlab qo'yamiz - har kadrda XML faylni
+# qaytadan o'qish real-time videoni sekinlashtiradi va "qotib qolish"ga olib keladi
+_CASCADE_CACHE = {}
+
+
+def _get_cascade(cascade_path):
+    """Haar cascade klassifikatorini bir marta yuklaydi va keshdan qaytaradi."""
+    if cascade_path not in _CASCADE_CACHE:
+        _CASCADE_CACHE[cascade_path] = cv2.CascadeClassifier(cascade_path)
+    return _CASCADE_CACHE[cascade_path]
+
 
 def preprocess_face(face_img):
     """
@@ -55,7 +66,7 @@ def detect_faces(frame, cascade_path=None):
     if cascade_path is None:
         cascade_path = cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
 
-    face_cascade = cv2.CascadeClassifier(cascade_path)
+    face_cascade = _get_cascade(cascade_path)
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
     faces = face_cascade.detectMultiScale(

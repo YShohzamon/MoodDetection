@@ -13,8 +13,8 @@ __pycache__/
 # Dataset (katta hajm)
 data/
 
-# Modellar (katta hajm) - lekin biz keyinroq qaror qilamiz
-# models/*.h5
+# Modellar (katta hajm) - Colab notebook orqali qayta hosil qilinadi
+models/*.h5
 
 # IDE
 .idea/
